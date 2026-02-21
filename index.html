@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Pandey | Cyberpunk Engineer</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', sans-serif;
+}
+
+body{
+    background:#050510;
+    color:#00fff2;
+    overflow-x:hidden;
+}
+
+/* Animated Neon Grid */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+        linear-gradient(#ff00cc22 1px, transparent 1px),
+        linear-gradient(90deg, #00fff222 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 8s linear infinite;
+    z-index:-1;
+}
+
+@keyframes gridMove{
+    from{background-position:0 0;}
+    to{background-position:40px 40px;}
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    background:#111;
+    border-bottom:2px solid #00fff2;
+}
+
+nav h1{
+    color:#ff00cc;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#ff00cc;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:45px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #00fff2;}
+    to{text-shadow:0 0 25px #ff00cc;}
+}
+
+.typing{
+    margin-top:20px;
+    font-size:22px;
+    border-right:2px solid #00fff2;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+/* Section */
+.section{
+    padding:80px 50px;
+    text-align:center;
+}
+
+.section h2{
+    color:#ff00cc;
+    margin-bottom:40px;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    border:1px solid #00fff2;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #ff00cc;
+}
+
+/* Skill Bars */
+.skill{
+    margin:15px 0;
+    text-align:left;
+}
+
+.skill-bar{
+    height:8px;
+    background:#222;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.skill-fill{
+    height:100%;
+    width:0;
+    background:#00fff2;
+    transition:2s;
+}
+
+/* Buttons */
+.btn{
+    padding:10px 20px;
+    background:#ff00cc;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00fff2;
+    color:black;
+}
+
+/* Floating Particles */
+.particle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:#00fff2;
+    border-radius:50%;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Footer */
+footer{
+    padding:20px;
+    text-align:center;
+    background:#111;
+    border-top:2px solid #00fff2;
+}
+
+@media(max-width:600px){
+    .hero h2{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>⚡ Ankit Pandey</h1>
+    <ul>
+        <li onclick="scrollToSection('about')">About</li>
+        <li onclick="scrollToSection('skills')">Skills</li>
+        <li onclick="scrollToSection('projects')">Projects</li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h2>Cyberpunk Software Engineer 💻</h2>
+    <div class="typing" id="typing"></div>
+</section>
+
+<section class="section" id="about">
+    <h2>About Me</h2>
+    <p>Hello, I’m Ankit Pandey, a passionate Software Engineer who loves building futuristic web applications and scalable systems.</p>
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" width="350" style="margin-top:20px;border-radius:10px;">
+</section>
+
+<section class="section" id="skills">
+    <h2>Technical Skills</h2>
+    
+    <div class="skill">
+        <p>HTML / CSS</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+    </div>
+
+    <div class="skill">
+        <p>JavaScript</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+    </div>
+
+    <div class="skill">
+        <p>React / Node</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+    </div>
+
+</section>
+
+<section class="section" id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🚀 AI Dashboard</h3>
+            <p>Modern AI analytics platform with real-time data.</p>
+        </div>
+        <div class="card">
+            <h3>🌐 Cyber Web App</h3>
+            <p>Futuristic responsive web application.</p>
+        </div>
+        <div class="card">
+            <h3>🔐 Secure API</h3>
+            <p>Scalable backend with authentication & security.</p>
+        </div>
+    </div>
+    <button class="btn" onclick="motivate()">Activate Motivation</button>
+    <p id="msg" style="margin-top:20px;"></p>
+</section>
+
+<footer>
+    © 2026 Ankit Pandey | Cyberpunk Engineer ⚡
+</footer>
+
+<script>
+
+/* Typing Effect */
+const text = "Full Stack Developer | Problem Solver | Tech Visionary 🚀";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,60);
+    }
+}
+type();
+
+/* Skill Animation */
+window.addEventListener("load",()=>{
+    document.querySelectorAll(".skill-fill").forEach(bar=>{
+        bar.style.width = bar.getAttribute("data-width");
+    });
+});
+
+/* Motivation Button */
+function motivate(){
+    document.getElementById("msg").innerHTML =
+    "⚡ Keep coding. Keep innovating. The future belongs to creators like you!";
+}
+
+/* Smooth Scroll */
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* Floating Particles */
+for(let j=0;j<50;j++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(4+Math.random()*6)+"s";
+    document.body.appendChild(p);
+}
+
+</script>
+
+</body>
+</html>
